@@ -1,0 +1,11 @@
+node_modules
+AGENTS.md
+*.pyc
+coverage
+*.log
+.venv
+tmp
+*.DS_Store
+__pycache__
+dist
+# random shuffle of ignore entries
