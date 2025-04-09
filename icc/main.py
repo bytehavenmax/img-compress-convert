@@ -36,6 +36,7 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     ap.add_argument("-o", "--outdir", type=str, help="Output directory")
     ap.add_argument("--suffix", type=str, default="", help="Suffix for output filenames")
     ap.add_argument("--dry-run", action="store_true", help="Show planned operations only")
+    ap.add_argument("-v", "--verbose", action="count", default=0, help="Increase verbosity")
     return ap.parse_args(argv)
 
 
@@ -60,7 +61,7 @@ def ensure_pillow():
         sys.exit(2)
 
 
-def convert_one(src: Path, outdir: Optional[Path], to_format: str, quality: int, size: Tuple[int, int], suffix: str, dry: bool) -> Optional[Path]:
+def convert_one(src: Path, outdir: Optional[Path], to_format: str, quality: int, size: Tuple[int, int], suffix: str, dry: bool, verbose: int = 0) -> Optional[Path]:
     ensure_pillow()
     to_ext = {"jpeg": ".jpg", "png": ".png", "webp": ".webp"}[to_format]
     base = src.stem + (suffix or "") + to_ext
@@ -80,6 +81,8 @@ def convert_one(src: Path, outdir: Optional[Path], to_format: str, quality: int,
             if to_format == "webp":
                 save_kwargs.update({"method": 6})
         im.save(dst, format=to_format.upper(), **save_kwargs)
+    if verbose:
+        print(f"WROTE {dst}")
     return dst
 
 
@@ -100,10 +103,9 @@ def main(argv: Optional[List[str]] = None) -> int:
             ensure_pillow()
             with Image.open(f) as im:
                 size = plan_resize(im.size, ns.width, ns.height, ns.scale)
-        convert_one(f, outdir, ns.to, ns.quality, size, ns.suffix, ns.dry_run)
+        convert_one(f, outdir, ns.to, ns.quality, size, ns.suffix, ns.dry_run, ns.verbose)
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
