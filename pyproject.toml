@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "img-compress-convert"
+version = "0.1.0"
+description = "Batch compress and convert images (jpeg/png/webp)"
+authors = [{name = "bytehavenmax"}]
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+  "Pillow>=9,<11",
+]
+
+[project.scripts]
+icc = "icc.main:main"
+
